@@ -1,0 +1,7 @@
+# A linear bound for complete mixability of convex bodies
+
+Yitzchak Shmalo
+
+A probability law on R^d is n-completely mixable if there are n random vectors with that law whose sum is almost surely constant. Wang asked whether the uniform law on every convex body in R^d is n-completely mixable for every n ≥ d+1. We prove that it is n-completely mixable for every n ≥ Cd, with C an absolute constant. The proof goes through a criterion for compactly supported laws, stated in terms of three quantities in isotropic position: the Poincaré constant, the relative entropy with respect to the standard Gaussian, and the radius of the support. For convex bodies these are controlled by the recent solutions of the Kannan–Lovász–Simonovits conjecture and of the slicing problem. Klartag's earlier logarithmic bound on the Poincaré constant, together with the solution of the slicing problem, gives n ≥ Cd log d by the same criterion. We also show that a compactly supported law with an absolutely continuous part in some convolution power is n-completely mixable for all large n.
+
+`main.tex` and `main.pdf` are the paper. `code/check_mixability.py` uses only the Python standard library. It checks the inequalities between the constants in Section 2 in exact rational arithmetic, and it tests the block-matching identities of Section 2 and the rounding identities of Section 4 on small discrete laws. Run it from this folder with `python3 code/check_mixability.py`; it writes `evidence/mixability_checks.json`.

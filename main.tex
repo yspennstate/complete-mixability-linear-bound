@@ -1,0 +1,439 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Complete mixability of convex bodies]{A linear bound for complete mixability of convex bodies}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\date{16 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+A probability law on $\mathbb R^d$ is $n$-completely mixable if there are $n$ random vectors with that law whose sum is almost surely constant. Wang asked whether the uniform law on every convex body in $\mathbb R^d$ is $n$-completely mixable for every $n\ge d+1$. We prove that it is $n$-completely mixable for every $n\ge Cd$, with $C$ an absolute constant. The proof goes through a criterion for compactly supported laws in terms of the Poincar\'e constant, the relative entropy with respect to the standard Gaussian and the radius of the support in isotropic position; for convex bodies these are controlled by the recent solutions of the Kannan--Lov\'asz--Simonovits conjecture and of the slicing problem. Klartag's earlier logarithmic bound on the Poincar\'e constant, together with the solution of the slicing problem, gives $n\ge Cd\log d$ by the same criterion. We also show that a compactly supported law with an absolutely continuous part in some convolution power is $n$-completely mixable for all large $n$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A probability law $\mu$ with mean $b$ on $\mathbb R^d$ is \emph{$n$-completely mixable} if there exist random vectors $X_1,\dots,X_n$, each with law $\mu$, such that $X_1+\dots+X_n=nb$ almost surely. The vectors may be dependent in any way. The term complete mixability was introduced by Wang and Wang~\cite{WW11} for laws on the line, and Puccetti, Wang and Wang~\cite{PWW12} and Wang and Wang~\cite{WW16} developed it further; it arises in the problem of bounding the distribution of a sum with given marginals and in risk aggregation. Wang's survey~\cite{Wan15} collects the open questions. Its Open Problem~5 asks whether the uniform law on a convex set $C\subset\mathbb R^d$ is necessarily $n$-completely mixable for all $n\ge d+1$.
+
+\subsection*{Prior work}
+For $d=1$ the uniform law on an interval is $n$-completely mixable for every $n\ge2$, as shown by Gaffke and R\"uschendorf~\cite{GR81} (see also R\"uschendorf and Uckelmann~\cite{RU02}, who treat every symmetric unimodal density), and Wang and Wang~\cite{WW11} show that every law with a monotone density on a bounded interval is $n$-completely mixable for every $n$ for which its mean lies in the necessary range. Puccetti, Wang and Wang~\cite{PWW12} prove that a law with a concave density on an interval is $n$-completely mixable for every $n\ge3$; every one-dimensional projection of the uniform law on a planar convex body has a concave density. Projections do not settle the question: Wang also asked (Open Problem~6 of~\cite{Wan15}) whether a law on $\mathbb R^d$ all of whose projections are $n$-completely mixable must itself be $n$-completely mixable, and for every $n\ge3$ there are laws on the plane for which this fails~\cite{Shm26b}. The threshold $d+1$ cannot be lowered in general: for a simplex in $\mathbb R^d$, one barycentric coordinate of a uniform point has mean $1/(d+1)$, is nonnegative and has essential supremum $1$, so a constant sum of this coordinate over $n$ copies equals $n/(d+1)$. One copy is arbitrarily close to $1$ with positive probability and the others are nonnegative, so this constant is at least $1$, which forces $n\ge d+1$. Conversely, permuting the $d+1$ vertices cyclically gives $d+1$ uniform points on the simplex with constant sum. In two recent preprints, Boulden~\cite{Bou26b,Bou26a} shows that the uniform law on a centrally symmetric planar convex body is $3$-completely mixable, and that the uniform law on every centrally symmetric convex body in $\mathbb R^d$ is $n$-completely mixable for every $n\ge4$; for $d\ge5$ the second argument uses a preprint of Lin, Liu and Xiong~\cite{LLX26}. For even $n$ the symmetric case is immediate, since $X$ and $2c-X$ have the same law when the body is symmetric about $c$, so the content of these results lies in odd $n$. Grunspan~\cite{Gru26} settles Wang's question for convex quadrilaterals; in its introduction he also reports, from a manuscript of his in submission, the cases of simplices, ellipsoids, triangles and trapezoids, and an asymptotic form of the question for all convex bodies, which in the plane gives every $n\ge891$.
+
+\subsection*{Contribution}
+Our main result is the following.
+
+\begin{theorem}\label{thm:convex}
+There is an absolute constant $C$ such that, for every $d\ge1$ and every convex body $K\subset\mathbb R^d$, the uniform law on $K$ is $n$-completely mixable for every integer $n\ge Cd$.
+\end{theorem}
+
+The simplex shows that the order $d$ cannot be improved, so Theorem~\ref{thm:convex} gives the growth rate that Open Problem~5 predicts; the constant $d+1$ itself remains open. Theorem~\ref{thm:convex} follows from a criterion for an arbitrary compactly supported law (Theorem~\ref{thm:criterion} below), which bounds the number of copies by $\max\{2^{30}P(d+H),\,24\sqrt P\,R\}$ in isotropic position, where $P$ is the Poincar\'e constant, $H$ the relative entropy with respect to the standard Gaussian and $R$ the radius of the support. For convex bodies, $R=O(d)$ is elementary, $P=O(1)$ is the Kannan--Lov\'asz--Simonovits bound, proved by Bizeul, Klartag and Lehec~\cite{BKL26} and, at about the same time, by Song and Zhang~\cite{SZ26} and by Balasubramanian and Kasiviswanathan~\cite{BK26}, and $H=O(d)$ follows from the solution of the slicing problem by Klartag and Lehec~\cite{KL25}. Klartag's earlier bound $P=O(\log d)$~\cite{Kla23}, together with the slicing bound of Klartag and Lehec~\cite{KL25}, gives $n\ge Cd\log d$ by the same criterion (Corollary~\ref{cor:logd}).
+
+The proof of the criterion uses the entropic central limit theorem in the dimension-free form of Maitre~\cite{Mai26}: two independent blocks of copies are matched along opposite values of their centered sums, through the common part of two laws that are close to the same Gaussian. A duality argument then turns the near-coupling into an exact one. In Appendix~\ref{app:entropy} we give a self-contained derivation of the entropy bound we use, for compactly supported laws.
+
+Section~\ref{sec:spread} proves the second result. For a law on a bounded interval that dominates a positive multiple of an absolutely continuous law, eventual complete mixability was proved by Jayadevan~\cite{Jay26}, answering Open Problem~7 of~\cite{Wan15}, and the author~\cite{Shm26} gave an explicit threshold. In $\mathbb R^d$, Grunspan~\cite[Th\'eor\`eme~2.17]{Gru26} proves $n$-complete mixability for every $n$ above an explicit threshold when the law has bounded support and a density bounded below on a cube. Theorem~\ref{thm:spread} asks only that some convolution power have an absolutely continuous part.
+
+\begin{theorem}\label{thm:spread}
+Let $\mu$ be a compactly supported law on $\mathbb R^d$ and suppose some convolution power $\mu^{*r}$ has a nonzero absolutely continuous part with respect to Lebesgue measure. Then $\mu$ is $n$-completely mixable for every sufficiently large integer $n$.
+\end{theorem}
+
+This applies to some singular laws, for example to a uniform point on a uniformly chosen coordinate segment of the cube.
+
+\section{A criterion for compactly supported laws}
+
+Work in isotropic coordinates, so $E X=0$ and $\operatorname{Cov}(X)=I$. Invertible affine changes preserve the problem. Write $\mu=\mathcal L(X)$, $K=\operatorname{supp}(\mu)$, $R=\max_{x\in K}|x|$, and $\gamma=N(0,I)$. Suppose $K$ is compact, $H=H(\mu\mid\gamma)<\infty$ is relative entropy, and for all locally Lipschitz functions
+\[
+\operatorname{Var}_\mu f\le P\int |\nabla f|^2\,d\mu.
+\]
+We have $P\ge1$ by linear functions.
+
+\begin{theorem}\label{thm:criterion}
+Let $\mu$, $K$, $R$, $H$ and $P$ be as above. Then $\mu$ is $n$-completely mixable for every integer $n$ with
+\begin{equation}\label{eq:c1}
+n\ \ge\ \max\{2^{30}P(d+H),\ 24\sqrt P\,R\}.
+\end{equation}
+\end{theorem}
+No optimization of these constants is intended. The rest of this section proves Theorem~\ref{thm:criterion}.
+
+\textbf{Outline.} Match two independent blocks along opposite values of their centered sums. This gives a measure on exact-sum tuples that retains nearly the whole marginal at ordinary points. To treat the remaining points, first complete any one prescribed point to a tuple with controlled other marginals. This bounds how negative a separating function could be at an exceptional point. A bounded change of density can then turn any such separator into a contradiction.
+
+\subsection{Small shifts and comparison with Gaussian sums}
+
+Call a probability $\nu$ admissible if $1/2\le d\nu/d\mu\le3/2$. Every $w$ with
+\[
+|w|\le r=\frac{1}{4\sqrt{1+4P}}
+\]
+is the mean of some admissible law. In fact the attainable means form a compact convex set by weak-star compactness in $L^\infty(\mu)$. For a unit vector $u$, let $Z=u\cdot X$. Applying the Poincaré inequality to $Z^2$ gives $E Z^4\le1+4P$. By interpolation, $1=E Z^2\le(E|Z|)^{2/3}(E Z^4)^{1/3}$. The admissible density
+\[
+1+\tfrac14(\operatorname{sign}Z-E\operatorname{sign}Z)
+\]
+has mean with $u$-component $E|Z|/4\ge r$. Separation gives the ball inclusion.
+
+For any admissible $\nu$ let $w$ and $\Sigma$ be its mean and covariance. The formula $\operatorname{Var}(f)=\inf_a E(f-a)^2$ gives $I/2\preceq\Sigma\preceq3I/2$ and $C_P(\nu)\le3P$. The centered, whitened law $\rho$ of $\Sigma^{-1/2}(Y-w)$ for $Y\sim\nu$ has $C_P(\rho)\le6P$. Its entropy satisfies
+\[
+H(\rho\mid\gamma)=H(\nu\mid N(w,\Sigma))\le H(\nu\mid\gamma)\le 2(H+1).
+\]
+The moment-matched Gaussian minimizes the divergence to a Gaussian by integrating the quadratic log-density ratio. For the last inequality put $p=d\mu/d\gamma$. The negative part of $p\log p$ integrates to at most $1/e$. Thus $H(\nu\mid\gamma)\le\log(3/2)+(3/2)(H+1/e)$.
+
+Let $Q_j$ be the law of the sum of $j$ independent samples of $Y-w$, and $G_j=N(0,j\Sigma)$. We use the relative entropy inequality of Maitre, Theorem 1, equation (4)~\cite{Mai26}. For an isotropic law with Poincaré constant $C_0$, the relative entropy of its normalized $j$-fold sum with respect to $\gamma$ is at most $2C_0/(j-1+2C_0)$ times the original relative entropy; Proposition~\ref{prop:entropy} in the appendix gives a self-contained proof for compactly supported laws, which is the case needed here. This form applies to the possibly non-log-concave $\rho$. Consequently Pinsker's inequality and affine invariance give, with $B=\sqrt{24P(H+1)}$ and $j\ge2$,
+\begin{equation}
+d_{\rm TV}(Q_j,G_j)\le B/\sqrt j.                           \label{eq:c2}
+\end{equation}
+Here total variation distance between probabilities is the supremum over events. Only a finite initial relative entropy is needed. Equivalently one can apply the entropy inequality after adding independent Gaussian noise with variance $\epsilon$ and scaling the original variable by $\sqrt{1-\epsilon}$. Tensorization bounds the new Poincaré constant by $6P$, the Gaussian stationary kernel contracts relative entropy, and lower semicontinuity gives the limit.
+
+\subsection{Match opposite sums}
+
+For any admissible law and integer $N\ge12$, put $m=\lfloor N/2\rfloor$ and $k=N-m$. Denote reflection by a check. Let $\sigma=Q_m\wedge\check Q_k$ be the greatest common submeasure, obtained by taking the minimum of the densities with respect to their sum. Its mass is $1-\lambda$ for $\lambda=d_{\rm TV}(Q_m,\check Q_k)$.
+
+Write $L_j(s,\cdot)$ for the conditional law of a block of $j$ independent $\nu$-samples given centered sum $s$. Regular conditional laws exist on these Euclidean spaces. Define
+\[
+\Pi(A\times B)=\int L_m(s,A)L_k(-s,B)\,\sigma(ds).
+\]
+This subprobability has mass $1-\lambda$ and is concentrated on tuples with total $Nw$. Exceptional values of either conditioning variable have zero $\sigma$-mass. Its first block marginal satisfies
+\[
+\int L_m(s,A)\,\sigma(ds)\le\int L_m(s,A)\,Q_m(ds)=\nu^{\otimes m}(A).
+\]
+Reflecting $\sigma$ gives the same domination by $\nu^{\otimes k}$ in the second block. In particular each one-vector marginal is bounded above by $\nu$. Controlling its shortfall is the next step.
+
+Write $\tau_z$ for translation by $z$. The Gaussian relative entropy formula gives, for $j\ge2$,
+\[
+H(G_j\mid\tau_z G_{j-1})
+=\tfrac d2\left(\tfrac1{j-1}-\log(1+\tfrac1{j-1})\right)+\tfrac{z^T\Sigma^{-1}z}{2(j-1)}
+\le\tfrac d{4(j-1)^2}+\tfrac{|z|^2}{j-1}.
+\]
+Compare $Q_m$ with $G_m$, then $G_m$ with $G_k$, then $G_k$ with $\check Q_k$. Since both Gaussians are symmetric and $k-m$ is zero or one, Pinsker and \eqref{eq:c2} yield
+\begin{equation}
+\lambda\le2B/\sqrt m+\sqrt d/m.                           \label{eq:c3}
+\end{equation}
+
+\textbf{Coordinate control.} In a block of size $j\in\{m,k\}$ the block density with respect to $\nu^{\otimes j}$ has form $a(S_j)$ with $0\le a\le1$, where $S_j$ is the centered sum. Use $a=d\sigma/dQ_m$ in the first block and $a=d\check\sigma/dQ_k$ in the second. For a coordinate $i$ in that block write $d\Pi_i=(1-e_i)\,d\nu$. Then $0\le e_i\le1$ and for $\nu$-almost all $x$,
+\begin{equation}
+\begin{aligned}
+e_i(x)
+ &=\int(1-a)\,d(\tau_{x-w}Q_{j-1})\\
+ &\le\lambda+d_{\rm TV}(Q_j,\tau_{x-w}Q_{j-1})\\
+ &\le\lambda+2B/\sqrt{j-1}+\sqrt d/(j-1)+|x-w|/\sqrt{j-1}\\
+ &\le8B/\sqrt N+8\sqrt d/N+2|x-w|/\sqrt N.               
+\end{aligned}
+\label{eq:c4}
+\end{equation}
+Here $\int(1-a)dQ_j=\lambda$, and $m-1\ge N/4$.
+
+\textbf{Why control the coordinates?} Consider a centered law with mass $9999/10000$ at zero, $103/2040000$ at $101$ and $101/2040000$ at $-103$. For blocks of sizes 7 and 8 the common part of the opposite sums has mass at least $(9999/10000)^8>0.9992$. But the only zero-sum tuple of length 15 consists of zeros, since the two nonzero values are coprime in absolute value. Every occurrence of either rare point is lost. This discrete example illustrates the obstruction to using the overall loss alone.
+
+\subsection{A separator and its exceptional values}
+
+Under \eqref{eq:c1}, \eqref{eq:c3} gives $\lambda<1/2$ at both $N=n$ and $N=n-1$ for every admissible law. In particular the compact space $F$ of zero-sum tuples in $K^n$ is nonempty by taking $\nu=\mu$.
+
+A law with those marginals exists precisely when $\mu$ belongs to the set of expected empirical measures of probabilities on $F$. For the reverse direction, uniformly permute the tuple. This set is compact convex in the weak topology since the empirical measure map is continuous. If $\mu$ lies outside, strict separation gives a continuous real $g$ on $K$, centered under $\mu$, with
+\[
+\sum_{i=1}^n g(x_i)>0\qquad ((x_1,\ldots,x_n)\in F).
+\]
+Let $D$ be its $L^1(\mu)$ distance to the affine functions. This finite-dimensional subspace is closed and the infimum is attained by some $a+b\cdot x$. If $D=0$, continuity on the support and centering give $g=b\cdot x$ everywhere on $K$, impossible. Put $h=g-b\cdot x$. The tuple sums are unchanged, $\int h\,d\mu=0$, $|a|\le D$, and $\|h\|_1\le2D$.
+
+Fix any $x\in K$. Since $n-1\ge n/2$ and $P\ge1$, \eqref{eq:c1} implies $|x|/(n-1)\le1/(12\sqrt P)\le r$. Choose an admissible law of mean $-x/(n-1)$ and apply the block construction at $N=n-1$. After normalization this gives a probability on completions of $x$ to zero with every other marginal at most $3\mu$. Integrating the strict tuple inequality over these completions bounds the negative part pointwise,
+\begin{equation}
+h^-(x)\le3(n-1)\|h\|_1\le6nD.                            \label{eq:c5}
+\end{equation}
+No measurable choice as a function of $x$ is needed.
+
+\subsection{Contradiction from a centered change of density}
+
+By Hahn–Banach duality for distance to a subspace in $L^1$, there is a measurable $s$ with $|s|\le1$ annihilating all affine functions and satisfying $\int sh\,d\mu=D$. Thus $\nu=(1-s/2)\mu$ is admissible and centered, and $\int h\,d\nu=-D/2$.
+
+Take $T=\{x\in K:|x|>\sqrt n/32\}$. Under $\mu$, $E|X|^2=d$ and $\operatorname{Var}|X|^2\le4Pd$. As $n\ge 2\cdot32^2d$, Chebyshev gives
+\begin{equation}
+n\mu(T)\le16\cdot32^4Pd/n\le1/64.                        \label{eq:c6}
+\end{equation}
+Apply \eqref{eq:c4} at $N=n$ with this centered $\nu$. Outside $T$ the coordinate deficit is at most
+\[
+8\sqrt{24P(H+1)/n}+8\sqrt d/n+1/16\le1/12.
+\]
+For each coordinate of the resulting subprobability, \eqref{eq:c5} and \eqref{eq:c6} give
+\[
+\begin{aligned}
+\int h\,d\Pi_i
+&\le -D/2+\int e_i h^-\,d\nu\\
+&\le -D/2+\tfrac32\big(2D/12+6nD\,\mu(T)\big)\\
+&\le (-1/2+1/4+9/64)D<0.
+\end{aligned}
+\]
+Summing contradicts strict positivity on $F$ because $\Pi$ has positive mass there. This proves Theorem~\ref{thm:criterion}.
+
+\section{Uniform convex bodies}
+
+\begin{proof}[Proof of Theorem~\ref{thm:convex}]
+Take a full-dimensional compact convex $K$ in isotropic coordinates. For nonzero $x\in K$ set $u=x/|x|$. Integrating $(u\cdot y)^2$ over $(1-t)K+tx\subset K$ for $0<t<1$ gives
+\[
+1\ge(1-t)^d\big((1-t)^2+t^2|x|^2\big).
+\]
+With $t=1/(d+1)$ this yields $R\le\sqrt e(d+1)\le4d$.
+
+By Bizeul, Klartag and Lehec, Theorem 1.1~\cite{BKL26}, $P$ can be taken absolute for isotropic log-concave laws. By Klartag and Lehec, Theorem 1.2 and equation (2)~\cite{KL25}, $|K|^{-1/d}$ is bounded by an absolute constant, where $|K|$ denotes volume. Hence
+\[
+H(\mu\mid\gamma)=\tfrac d2\log(2\pi e)-\log |K|=O(d).
+\]
+Together these estimates turn \eqref{eq:c1} into $n\ge Cd$, which proves Theorem~\ref{thm:convex} for full-dimensional bodies; for lower-dimensional bodies one works in their affine hull.
+\end{proof}
+
+Without~\cite{BKL26}, Klartag's earlier bound on the Poincar\'e constant still gives the following.
+
+\begin{corollary}\label{cor:logd}
+There is an absolute constant $C$ such that, for every $d\ge2$ and every convex body $K\subset\mathbb R^d$, the uniform law on $K$ is $n$-completely mixable for every integer $n\ge Cd\log d$.
+\end{corollary}
+
+\begin{proof}
+Klartag~\cite{Kla23} proves that the Poincar\'e constant of an isotropic log-concave law on $\mathbb R^d$ is $O(\log d)$. With $P=O(\log d)$, with $H=O(d)$ from the slicing bound~\cite{KL25}, and with $R\le4d$ as above, the right side of \eqref{eq:c1} is $O(d\log d)$.
+\end{proof}
+
+\begin{remark}
+The same reasoning applies to a law whose density lies between two fixed positive multiples of the uniform density on a convex body. Put the uniform measure in isotropic coordinates. The covariance of the new law is then between fixed multiples of $I$, its Poincaré constant changes by at most a fixed factor by the bounded perturbation argument of Holley and Stroock~\cite{HS87}, and its density is at most a fixed multiple of $1/|K|$. Centering and whitening keep a radius of order $d$ and a density bound of the form $L^d$, so the linear threshold depends only on the two constants.
+\end{remark}
+
+
+\section{Eventual complete mixability for compactly supported vector laws}\label{sec:spread}
+
+
+This section proves Theorem~\ref{thm:spread}. Throughout, $\mu$ has compact support in $\mathbb R^d$ and some convolution power $\mu^{*r}$ has a nonzero absolutely continuous part with respect to Lebesgue measure.
+
+Here $n$-complete mixability means that one can couple $n$ vectors of law $\mu$ to have a constant sum. The claim also applies in the affine hull after moving the origin there.
+
+The two issues with a direct coordinatewise construction are that rounding must preserve the joint law and that products of linear changes of density contain cross terms. Rounding a law supported on at most $d+1$ points solves the first issue. Disjoint groups of vectors absorb the errors in the different coordinates, so no cross terms occur.
+
+\subsection{A bounded error with exact marginals}
+
+Suppose a probability $\eta$ is supported in a box of side lengths $D_i$. Let $b_d=\lfloor(d+1)/2\rfloor$. For each integer $M\ge1$ one can couple $M$ samples, each of law $\eta$, so their sum $S$ satisfies
+\begin{equation}
+|S_i-M E_\eta X_i|\le b_d D_i\quad(1\le i\le d).             \label{eq:s1}
+\end{equation}
+First suppose $\eta$ is finitely supported. In the polytope of probabilities on its support having the prescribed mean, every vertex is supported on at most $d+1$ points. Any larger positive support allows a nonzero perturbation of the weights preserving total mass and all $d$ coordinates of the mean, with either sign. Express $\eta$ as a convex combination of vertices and sample one vertex. All have the same mean.
+
+For its positive weights $p_1,\ldots,p_s$, let $a_j=M\sum_{u\le j}p_u$ and $a_0=0$. For a common $U$ uniform on $[0,1)$ take counts $N_j=\lfloor a_j+U\rfloor-\lfloor a_{j-1}+U\rfloor$. The counts sum to $M$, have expectations $Mp_j$, and each differs from its expectation by less than 1. Uniformly permute this multiset. The individual marginals, averaged over vertex and rounding, are exactly $\eta$. The total positive error in counts equals the total absolute negative error. It is at most the smaller of the two numbers of nonzero errors of each sign, hence at most $\lfloor s/2\rfloor$. A coordinate ranges over length $D_i$, giving \eqref{eq:s1}. For general $\eta$, approximate by finite laws inside the box and pass to a weakly convergent subsequence of couplings on a compact product. Coordinate expectations converge and the constraint is closed.
+
+\subsection{A uniform box can absorb the error}
+
+In one dimension, Puccetti, Wang and Wang~\cite{PWW13} show that a law on $[a,b]$ with density at least $3/(n(b-a))$ is $n$-completely mixable. In $\mathbb R^d$, Grunspan~\cite[Th\'eor\`eme~2.17]{Gru26} proves the same for a density bounded below on a cube. The construction below uses a uniform part in a similar way. Let $\lambda$ be uniform on $Q=c+\prod_i[-h_i,h_i]$ with $h_i>0$. Suppose a law $F$ in a compact box of side lengths $D_i$ dominates $q\lambda$, where $0<q\le1$. Let $W$ have any fixed law supported in another compact box of widths $L_i$. We seek $N$ vectors with law $F$ and one with law $W$ whose sum is $N E_F X+ E W$. Define
+\[
+a_i=(b_d+1)D_i+L_i,\qquad
+m_i=\max\{3,\lceil 3a_i/h_i\rceil\}.
+\]
+A sufficient condition is
+\begin{equation}
+Nq\ge \sum_{i=1}^d m_i.                                  \label{eq:s2}
+\end{equation}
+Write $F=q\lambda+(1-q)\eta$. If $q=1$ we may take $\eta=\lambda$. Use first finite approximations of $\eta$ and $W$ inside their respective boxes, retaining $\lambda$ and $q$ exactly. The final statement follows by compactness as above. All random choices before introducing the continuous $\lambda$ part may therefore be taken finite.
+
+Choose $K$ equal to the floor or ceiling of $Nq$, with $E K=Nq$. Conditional on $K=k$, take $N-k$ copies of $\eta$ by \eqref{eq:s1}, with sum $S$ (zero for no copies). Sample $W$ independently at this stage. The error to be supplied by the $k$ box copies, after subtracting $kc$, is
+\[
+C=N E_F X + E W-S-W-kc.
+\]
+It has expectation zero. Its components obey $|C_i|\le a_i$, since
+\[
+C=((N-k)E_\eta X-S)+(k-Nq)(E_\eta X-c)+(E W-W).
+\]
+The middle term uses $|E_\eta X_i-c_i|\le D_i$. This holds because $E_\eta X$ and $c$ both lie in the box of $F$: the decomposition $F=q\lambda+(1-q)\eta$ puts $\operatorname{supp}\eta$ and $Q=\operatorname{supp}\lambda$ inside $\operatorname{supp}F$.
+
+As $k\ge\sum_i m_i$, partition the $k$ copies into $d$ groups of sizes $k_i\ge m_i$, assigning any extras to the first group. In group $i$, give each vector the conditional density
+\[
+1+\beta_i(x_i-c_i)/h_i\quad\text{with respect to }\lambda,\qquad
+\beta_i=3C_i/(k_i h_i).
+\]
+The density is nonnegative because $|\beta_i|\le1$. The $i$-coordinate relative to $c_i$ has a monotone density on $[-h_i,h_i]$ with mean $C_i/k_i$ in $[-h_i/3,h_i/3]$. By the theorem of Wang and Wang on monotone densities~\cite{WW11} (see also~\cite{WW16} for the joint version), this coordinate is $k_i$-completely mixable. The mean lies in $[-h_i+2h_i/k_i,h_i-2h_i/k_i]$ since $k_i\ge3$. Couple each other coordinate as a constant-sum uniform sample. Take these coordinate arrays independently given the finite prior choices. Each vector then has the stated conditional joint law, and the sum of the $k$ box vectors is $kc+C$.
+
+Finally permute the $N$ vectors uniformly, leaving $W$ in its designated position. To see that each marginal is $F$, sum the conditional marginal densities of the box vectors. Their sum with respect to $\lambda$ is
+\[
+k+3\sum_i C_i(x_i-c_i)/h_i^2.
+\]
+It averages to $Nq$. The other vectors contribute $N(1-q)\eta$ in expectation by \eqref{eq:s1} conditionally on $K$. This proves \eqref{eq:s2}. In particular one does not have to assume that $E[C\mid K]=0$.
+
+\subsection{Passing to convolution powers}
+
+If $\mu^{*r}$ dominates a nonzero absolutely continuous measure, it dominates $f(x)\,dx$ for a bounded, compactly supported, nonnegative $f$ of positive integral, by truncation. Then $f*f$ is continuous by translation continuity in $L^2$ and has positive integral. Consequently $F=\mu^{*(2r)}$ dominates a positive multiple of a uniform box. More generally use any $p$ for which $F=\mu^{*p}$ dominates such a box.
+
+Write $n=pN+s$, $0\le s<p$. Apply \eqref{eq:s2} to $N$ copies of $F$ and to one $W$ distributed as the sum of $s$ independent $\mu$-samples (or zero for $s=0$). The widths of all possible $W$ are bounded by $(p-1)$ times the coordinate widths of $\mu$. Thus one threshold suffices for all residues $s$. Conditional on each block sum, draw its constituents from the conditional law of the appropriate independent sample given that sum. The prescribed sum distribution guarantees that each block has its original product law after averaging. The resulting $n$ vectors all have law $\mu$ and total $n E_\mu X$. This proves Theorem~\ref{thm:spread}.
+
+\textbf{Example.} In dimension $d\ge2$, choose a coordinate axis uniformly and a point uniformly on its segment from $-1$ to $1$. This law is singular, yet the sum of $d$ independent samples contains the uniform law on the cube with weight $d!/d^d$ by choosing each axis once. The theorem gives every sufficiently large odd size as well as even sizes. In this particular example a common random choice of axis and a scalar uniform complete mix also work for every size at least two. The example only illustrates the hypothesis.
+
+
+
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item Is the uniform law on every convex body in $\mathbb R^d$ already $(d+1)$-completely mixable, as Open Problem~5 of~\cite{Wan15} asks? Theorem~\ref{thm:criterion} cannot reach $d+1$: it compares sums of about $n/2$ copies with a Gaussian, the error in~\eqref{eq:c2} is small only when the blocks contain a large multiple of $P(H+1)$ copies, and the Chebyshev step~\eqref{eq:c6} needs $n$ to be a large multiple of $Pd$.
+\item What is the best constant $C$ in Theorem~\ref{thm:convex}? The factor $2^{30}=16\cdot32^4\cdot64$ in~\eqref{eq:c1} comes from the Chebyshev step~\eqref{eq:c6}, which bounds the mass of $\{|x|>\sqrt n/32\}$ by the variance of $|X|^2$ alone. For convex bodies $|X|$ is concentrated near $\sqrt d$ with exponential tails, so a sharper bound on that mass should lower the constant; the term in $P(H+1)$ needs a far smaller factor.
+\item Which families of convex bodies, taken in all dimensions and not all centrally symmetric, admit a single $n$ such that the uniform law on every member is $n$-completely mixable? For symmetric bodies every even $n$ works for a trivial reason and every odd $n\ge5$ works by Boulden's theorem~\cite{Bou26a}. Simplices need $n\ge d+1$, so such a family has to stay away from them. A natural candidate is the family of bodies $K$ with centroid $0$ and $-K\subset(1+\eta)K$ for a fixed $\eta>0$. The criterion cannot decide this, since its threshold grows at least like $Pd$.
+\item The proof of Theorem~\ref{thm:convex} uses the dimension-free bound $P=O(1)$ of~\cite{BKL26}; without it the same argument gives $n\ge Cd\log d$ (Corollary~\ref{cor:logd}). Is there a proof of the linear bound that does not use a dimension-free Poincar\'e inequality, for instance a construction that does not pass through the central limit theorem?
+\item Theorem~\ref{thm:spread} gives no explicit threshold. For a compactly supported law whose $r$-th convolution power has an absolutely continuous part of mass $q$ with density bounded below on a ball, what is the smallest $n$ in terms of $d$, $r$, $q$ and the ratio of the radius of the support to the radius of that ball?
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+The program \texttt{code/check\_mixability.py} that accompanies this paper checks the finite arithmetic used in the proofs: it verifies in exact rational arithmetic the inequalities between the constants in Section~2, and it tests the block-matching identities of Section~2 and the rounding identities of Section~4 on small discrete laws. It is not part of the proofs. The paper and the program are available at \url{https://github.com/yspennstate/complete-mixability-linear-bound}.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Theorems~\ref{thm:criterion}, \ref{thm:convex} and~\ref{thm:spread}, their proofs, the appendix and \texttt{code/check\_mixability.py} were produced by an agent running OpenAI's Codex with the model gpt-6.3-astra. Other AI agents checked the proofs independently, and an agent running Anthropic's Claude wrote the text. No proof assistant was used. The question is due to Wang~\cite{Wan15}. The proof rests on the dimension-free bound on the Poincar\'e constant of isotropic log-concave laws of Bizeul, Klartag and Lehec~\cite{BKL26}, Song and Zhang~\cite{SZ26}, and Balasubramanian and Kasiviswanathan~\cite{BK26}, and on the solution of the slicing problem by Klartag and Lehec~\cite{KL25}. It also uses the entropic central limit theorem of Maitre~\cite{Mai26}, the projection method of Johnson and Barron~\cite{JB04} and the monotone-density theorem of Wang and Wang~\cite{WW11}. These results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\appendix
+\section{An independent derivation of the entropy input for compact laws}\label{app:entropy}
+
+\begin{proposition}\label{prop:entropy}
+Let $X$ be isotropic in $\mathbb R^d$ with compact support, Poincar\'e constant at most $C$ and finite relative entropy to the standard Gaussian $\gamma$. Let $Z$ be the sum of $q$ independent copies of $X$ divided by $\sqrt q$. Then
+\[
+H(\mathcal L(Z)\mid\gamma)\le\frac{2C}{q-1+2C}\,H(\mathcal L(X)\mid\gamma).
+\]
+\end{proposition}
+
+This is the compactly supported case of Maitre's Theorem~1, (4)~\cite{Mai26}. Earlier entropy bounds of this kind, by Courtade, Fathi and Pananjady~\cite{CFP19} and by Deng, Wang and Xu~\cite{DWX26}, depend on the dimension; with the bound of~\cite{DWX26}, which has $d\,C_P$ in place of $C_P$, the threshold obtained below would be quadratic in $d$. The proof below follows the projection method of Johnson and Barron~\cite[Theorem~1.3]{JB04}, extended to all dimensions by Deng, Wang and Xu~\cite{DWX26} and refined by Maitre; pairwise orthogonal projections replace the martingale decomposition, and a single covariance identity replaces a diagonal calculation.
+
+\begin{proof}
+For any $t>0$ temporarily replace $X$ by $e^{-t}X+\sqrt{1-e^{-2t}}G$ with $G$ an independent standard Gaussian. This preserves isotropy. Tensorization gives Poincaré constant at most $e^{-2t}C+1-e^{-2t}\le C$, since $C\ge1$ by isotropy (test the inequality on linear functions). The normalized sum of these replacements has exactly the same Gaussian regularization as $Z$.
+
+Use $X,Z$ below for these smoothed variables. The score of a vector with a smooth positive density is the gradient of the logarithm of its density, evaluated at the vector. Our aim at every positive smoothing time is the bound
+\[
+I_Z\le\frac{2C}{q-1+2C} I_X,
+\]
+where $I_V=E|\nabla\log p_V(V)+V|^2$ for a vector $V$ with density $p_V$.
+
+Both laws are Gaussian mixtures with bounded locations and a common positive scalar covariance. Thus the log-densities have gradients of at most linear growth with bounded Hessians. Indeed the score function of a mixture $L+\sigma G$ is $(E[L\mid L+\sigma G=x]-x)/\sigma^2$, and its derivative is $-I_d/\sigma^2+\operatorname{Cov}(L\mid L+\sigma G=x)/\sigma^4$. In particular all integrations by parts and differentiations of expectations below are justified by Gaussian tails and the indicated bounds.
+
+Write $r=\nabla\log p_X(X)$, $J=E[rr^T]$, $s_X=r+X$, $T=f(Z)=\nabla\log p_Z(Z)+Z$, and $M=E[TT^T]$. Define $I_X=E|s_X|^2$ and $I_Z=E|T|^2=\operatorname{tr}M$. Integration by parts gives
+\[
+E r=0,\quad E[rX^T]=-I_d,\quad J\succeq I_d,\quad \operatorname{tr}(J-I_d)=I_X,\quad E[T Z^T]=0.
+\]
+For $r_i$ the score of $X_i$, the convolution identity gives $E[r_i\mid Z]=\nabla\log p_Z(Z)/\sqrt q$. This follows by testing against a smooth function of $Z$ and integrating by parts. By symmetry $E[X_i\mid Z]=Z/\sqrt q$.
+
+Set $Y_i=\sqrt q E[T\mid X_i]$ and $U_i=Y_i+MX_i$. Then
+\begin{equation}
+E[Y_iX_i^T]=0,\qquad E[Y_i r_i^T]=M,\qquad
+E[U_iX_i^T]=M,\qquad E[U_i r_i^T]=0.                     \label{eq:aA}
+\end{equation}
+The one-coordinate projections $E[T\mid X_i]$ are centered and mutually orthogonal. Their total squared norm is $E|Y_1|^2$. From \eqref{eq:aA} and Cauchy–Schwarz,
+\[
+I_Z^2=(E\langle Y_1,r_1+X_1\rangle)^2\le E|Y_1|^2 I_X.
+\]
+Also, $E[(X_1+J^{-1}r_1)(X_1+J^{-1}r_1)^T]=I_d-J^{-1}$. The other two identities in \eqref{eq:aA} give
+\begin{equation}
+I_Z^2=(E\langle J^{-1/2}U_1,J^{1/2}(X_1+J^{-1}r_1)\rangle)^2
+\le E|J^{-1/2}U_1|^2 I_X.                               \label{eq:aB}
+\end{equation}
+
+For $i<j$ put $A_{ij}=E[T\mid X_i,X_j]-E[T\mid X_i]-E[T\mid X_j]$. Conditional on either coordinate it has mean zero. Hence these projections are orthogonal to all one-coordinate functions and to the other pair projections, even for pairs sharing an index. Furthermore $\langle T,A_{ij}\rangle_{L^2}=\|A_{ij}\|_2^2$. Consequently
+\begin{equation}
+I_Z\ge E|Y_1|^2+\binom q2 E|A_{12}|^2                    \label{eq:aC}
+\end{equation}
+when $q\ge2$.
+
+Conditional on $X_1$, the coordinates of $J^{-1/2}r_2$ are orthonormal in $L^2$. By conditional Bessel and integration by parts in $X_2$,
+\[
+\begin{aligned}
+E|A_{12}|^2 &\ge E\|E[A_{12}r_2^T\mid X_1]J^{-1/2}\|_{\mathrm{HS}}^2\\
+ &= q^{-1} E\|(E[Df(Z)\mid X_1]-E[Df(Z)])J^{-1/2}\|_{\mathrm{HS}}^2.
+\end{aligned}
+\]
+Here $Df$ is symmetric because $f$ is a gradient, so transposition moves $J^{-1/2}$ to the left without changing that norm. Integration by parts gives $E[Df(Z)]=-M$. The derivative of $x\mapsto\sqrt q E[T\mid X_1=x]+Mx$ is $E[Df(Z)\mid X_1=x]+M$. Apply the Poincaré inequality coordinatewise to the centered function $J^{-1/2}U_1$ of $X_1$. We obtain
+\[
+E|A_{12}|^2\ge(qC)^{-1}E|J^{-1/2}U_1|^2.
+\]
+Now \eqref{eq:aB} and \eqref{eq:aC} yield $I_X I_Z\ge(1+(q-1)/(2C))I_Z^2$. The resulting Fisher information estimate is automatic when $I_Z=0$ or $q=1$.
+
+Integrate the Fisher information estimate over $t>0$. The Ornstein–Uhlenbeck entropy dissipation identity $H(\xi\mid\gamma)=\int_0^\infty I(\xi_t\mid\gamma)\,dt$ gives
+\[
+H(\mathcal L(Z_{\rm original})\mid\gamma)\le
+\frac{2C}{q-1+2C}H(\mathcal L(X_{\rm original})\mid\gamma).
+\]
+For completeness, for positive times the smoothed density $p_t$ solves $\partial_t p_t=\operatorname{div}(p_t\nabla\log(p_t/\gamma))$, giving derivative $-I$ by integration by parts. As $t$ decreases to zero, entropy converges by lower semicontinuity and contraction by the Gaussian stationary kernel. At infinity the relative entropy tends to zero by convexity applied to the Gaussian mixture, bounded above by $-\tfrac d2\log(1-e^{-2t})$ for isotropic input.
+\end{proof}
+
+
+\begin{thebibliography}{99}
+
+\bibitem{BK26} K.~Balasubramanian and S.~Kasiviswanathan, \emph{A dimension-free bound on the Poincar\'e constant of isotropic log-concave measures}, preprint, arXiv:2610.07728, 2026.
+
+\bibitem{BKL26} P.~Bizeul, B.~Klartag and J.~Lehec, \emph{Presenting a proof of the Kannan--Lov\'asz--Simonovits conjecture}, preprint, arXiv:2610.05474, 2026.
+
+\bibitem{Bou26b} T.~Boulden, \emph{Complete mixability of centrally symmetric planar convex bodies}, preprint, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.25027076}.
+
+\bibitem{Bou26a} T.~Boulden, \emph{Complete mixability of uniform distributions on centrally symmetric convex bodies}, preprint, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.25053084}.
+
+\bibitem{Gru26} C.~Grunspan, \emph{M\'elanges complets de lois uniformes sur les quadrilat\`eres convexes}, preprint, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24974129}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026, \url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{CFP19} T.~A.~Courtade, M.~Fathi and A.~Pananjady, \emph{Existence of Stein kernels under a spectral gap, and discrepancy bounds}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{55} (2019), 777--790, doi:10.1214/18-AIHP898.
+
+\bibitem{DWX26} C.-S.~Deng, L.~Wang and L.~Xu, \emph{Quantitative bounds for high dimensional entropic CLT}, preprint, arXiv:2604.05861, 2026.
+
+\bibitem{GR81} N.~Gaffke and L.~R\"uschendorf, \emph{On a class of extremal problems in statistics}, Math. Operationsforsch. Statist. Ser. Optim. \textbf{12} (1981), 123--135, doi:10.1080/02331938108842712.
+
+\bibitem{HS87} R.~Holley and D.~Stroock, \emph{Logarithmic Sobolev inequalities and stochastic Ising models}, J. Stat. Phys. \textbf{46} (1987), 1159--1194, doi:10.1007/BF01011161.
+
+\bibitem{Jay26} A.~Jayadevan, \emph{Eventual complete mixability of bounded distributions with an absolutely continuous component}, preprint, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.23420616}.
+
+\bibitem{JB04} O.~Johnson and A.~Barron, \emph{Fisher information inequalities and the central limit theorem}, Probab. Theory Related Fields \textbf{129} (2004), 391--409, doi:10.1007/s00440-004-0344-0.
+
+\bibitem{Kla23} B.~Klartag, \emph{Logarithmic bounds for isoperimetry and slices of convex sets}, preprint, arXiv:2303.14938, 2023.
+
+\bibitem{KL25} B.~Klartag and J.~Lehec, \emph{Affirmative resolution of Bourgain's slicing problem using Guan's bound}, Geom. Funct. Anal. \textbf{35} (2025), 1147--1168, doi:10.1007/s00039-025-00718-w; arXiv:2412.15044.
+
+\bibitem{LLX26} C.~Lin, Y.-D.~Liu and G.~Xiong, \emph{An affirmative solution to the generalized Busemann--Petty problem with subspace dimensions $2$ and $3$}, preprint, arXiv:2608.05621, 2026.
+
+\bibitem{Mai26} T.~Maitre, \emph{A dimension-free bound for the entropic central limit theorem}, preprint, arXiv:2612.22618, 2026.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026, \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}; Zenodo, doi:10.5281/zenodo.24150837.
+
+\bibitem{PWW12} G.~Puccetti, B.~Wang and R.~Wang, \emph{Advances in complete mixability}, J. Appl. Probab. \textbf{49} (2012), 430--440, doi:10.1239/jap/1339878796.
+
+
+
+\bibitem{PWW13} G.~Puccetti, B.~Wang and R.~Wang, \emph{Complete mixability and asymptotic equivalence of worst-possible VaR and ES estimates}, Insurance Math. Econom. \textbf{53} (2013), 821--828, doi:10.1016/j.insmatheco.2013.09.017.
+
+\bibitem{RU02} L.~R\"uschendorf and L.~Uckelmann, \emph{Variance minimization and random variables with constant sum}, in: Distributions with Given Marginals and Statistical Modelling, Kluwer, Dordrecht, 2002, 211--222, doi:10.1007/978-94-017-0061-0\_22.
+
+\bibitem{Shm26} Y.~Shmalo, \emph{Absolutely continuous laws on a bounded interval are completely mixable for all large $n$}, preprint, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24147256}.
+
+\bibitem{Shm26b} Y.~Shmalo, \emph{Line projections do not determine complete mixability}, preprint, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24432310}.
+
+\bibitem{SZ26} Z.~Song and X.~Zhang, \emph{An $O(1)$ bound for the KLS constant}, preprint, arXiv:2610.01447, 2026.
+
+\bibitem{Wan15} R.~Wang, \emph{Current open questions in complete mixability}, Probab. Surv. \textbf{12} (2015), 13--32, doi:10.1214/14-PS250; arXiv:1411.6190.
+
+\bibitem{WW11} B.~Wang and R.~Wang, \emph{The complete mixability and convex minimization problems with monotone marginal densities}, J. Multivariate Anal. \textbf{102} (2011), 1344--1360, doi:10.1016/j.jmva.2011.05.002.
+
+\bibitem{WW16} B.~Wang and R.~Wang, \emph{Joint mixability}, Math. Oper. Res. \textbf{41} (2016), 808--826, doi:10.1287/moor.2015.0755.
+
+\end{thebibliography}
+
+\end{document}
